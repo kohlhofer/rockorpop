@@ -25,6 +25,12 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
+        env:
+          # puppeteer is only for scripts/generate-og-images.ts; skip its Chromium download
+          PUPPETEER_SKIP_DOWNLOAD: 'true'
+
+      - name: Test
+        run: npm test
 
       - name: Build
         run: npm run build
