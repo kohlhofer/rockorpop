@@ -60,7 +60,7 @@ const TapeDropdown: React.FC<TapeDropdownProps> = ({ options, value, onSelect, l
         aria-expanded={open}
         onClick={() => setOpen(o => !o)}
       >
-        <span>{selected ? selected.label : label}</span>
+        <span className="truncate max-w-[6.5rem] md:max-w-none">{selected ? selected.label : label}</span>
         <svg width="14" height="14" className="md:w-4 md:h-4" viewBox="0 0 24 24" fill="currentColor">
           <path d="M7 10l5 5 5-5z"/>
         </svg>
