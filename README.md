@@ -39,9 +39,9 @@ The app features a skeuomorphic design that brings the nostalgic feel of cassett
 - Interactive playback controls
 - Customizable tape labels
 
-## 📼 Tape Pages
+## 📼 Tape Pages and Guides
 
-`npm run build` runs `scripts/build-tape-pages.mjs` after Vite. It writes a static page per preset in `src/lib/presets.json` to `dist/tapes/<slug>/`, each with its own title, description, canonical and og:image, and writes `dist/sitemap.xml`. Crawlers and link previews read these from the HTML, so they work on GitHub Pages without the app running.
+`npm run build` runs `scripts/build-pages.mjs` after Vite. It writes a static page per preset in `src/lib/presets.json` to `dist/tapes/<slug>/`, each with its own title, description, canonical and og:image, a page per guide in `content/guides/<slug>.html` to `dist/guides/<slug>/`, and `dist/sitemap.xml`. A guide file opens with a comment holding `title:` and `description:`, followed by plain HTML. Crawlers and link previews read these from the HTML, so they work on GitHub Pages without the app running.
 
 Each page needs its preview image in `public/og-image/tapes/<slug>.png`, and the build stops if one is missing. After adding or changing a preset, render them with the dev server running:
 

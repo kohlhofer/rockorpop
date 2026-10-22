@@ -6,7 +6,7 @@
   "description": "A beautiful web app for creating and sharing virtual mixtapes with a retro cassette interface",
   "scripts": {
     "dev": "vite",
-    "build": "tsc && vite build && node scripts/build-tape-pages.mjs",
+    "build": "tsc && vite build && node scripts/build-pages.mjs",
     "preview": "vite preview",
     "lint": "tsc --noEmit",
     "start": "vite preview",

@@ -3,3 +3,12 @@
 @tailwind components;
 @tailwind utilities;
 
+
+/* Guide pages (content/guides/*.html, written by scripts/build-pages.mjs):
+   plain HTML in the guide files, styled here so they stay free of classes */
+.guide h2 { @apply mt-12 text-white text-lg font-bold; }
+.guide p { @apply mt-4; }
+.guide ol { @apply mt-3 list-decimal pl-5 space-y-2; }
+.guide a { @apply underline hover:text-white; }
+.guide strong { @apply text-white font-semibold; }
+.guide cite { @apply italic; }

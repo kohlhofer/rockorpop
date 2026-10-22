@@ -3,8 +3,9 @@ module.exports = {
   content: [
     "./index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
-    // HTML the tape page builder writes after Vite
+    // HTML the page builder writes after Vite, and the guides it reads
     "./scripts/**/*.mjs",
+    "./content/**/*.html",
   ],
   theme: {
     extend: {},
