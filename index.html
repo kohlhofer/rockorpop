@@ -8,7 +8,7 @@
          react-helmet-async — Helmet replaces duplicates, so these are a baseline
          rather than a conflict. Crawlers that don't execute JS see only these,
          which is the reason they belong here and not in the app. -->
-    <title>Rock or Pop — turn a YouTube playlist into a virtual cassette</title>
+    <title>Rock or Pop, the cassette mixtape maker for YouTube playlists</title>
     <meta name="description" content="Turn any YouTube playlist into a virtual cassette tape you can customise and share. Five cover designs, ten shell colours, 24 backgrounds, and a link that plays. Free, no account." />
     <link rel="canonical" href="https://rockorpop.com/" />
     <meta name="theme-color" content="#000000" />
@@ -16,7 +16,7 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="rockorpop.com" />
     <meta property="og:url" content="https://rockorpop.com/" />
-    <meta property="og:title" content="Rock or Pop — turn a YouTube playlist into a virtual cassette" />
+    <meta property="og:title" content="Rock or Pop, the cassette mixtape maker for YouTube playlists" />
     <meta property="og:description" content="Turn any YouTube playlist into a virtual cassette tape you can customise and share. Free, no account." />
     <meta property="og:image" content="https://rockorpop.com/og-image/1-1-1.png" />
     <meta property="og:image:width" content="1200" />
@@ -25,7 +25,7 @@
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@rockorpop" />
-    <meta name="twitter:title" content="Rock or Pop — turn a YouTube playlist into a virtual cassette" />
+    <meta name="twitter:title" content="Rock or Pop, the cassette mixtape maker for YouTube playlists" />
     <meta name="twitter:description" content="Turn any YouTube playlist into a virtual cassette tape you can customise and share. Free, no account." />
     <meta name="twitter:image" content="https://rockorpop.com/og-image/1-1-1.png" />
 
@@ -43,7 +43,7 @@
           "Turn a YouTube playlist into a playable cassette",
           "Five cover designs, ten shell colours, and 24 backgrounds",
           "Custom tape labels",
-          "Shareable links that preview your exact tape"
+          "One link holds the whole tape, nothing to sign up for"
         ]
       }
     </script>
@@ -58,8 +58,41 @@
       gtag('config', 'G-NW6Q8QDT8R');
     </script>
   </head>
-  <body>
+  <body class="bg-black">
     <div id="root"></div>
+
+    <!-- Plain HTML on purpose: crawlers that don't run JavaScript read this,
+         and it sits below the player for people who scroll. -->
+    <article class="bg-black text-white/80 px-4 pt-16 pb-12">
+      <div class="max-w-xl mx-auto text-[15px] leading-relaxed">
+        <h1 class="text-white text-3xl font-bold leading-tight">Make a mixtape from a YouTube playlist</h1>
+        <p class="mt-4">Rock or Pop turns a YouTube playlist into a cassette tape you can label, design and send to someone. It plays right on the page while the tape winds from one spool to the other, and the whole tape fits in one link. It is free and there is no account.</p>
+
+        <h2 class="mt-12 text-white text-lg font-bold">How It Works</h2>
+        <ol class="mt-3 list-decimal pl-5 space-y-2">
+          <li>Copy the link of a YouTube playlist. A video link works too if it has <code class="text-white">list=</code> in it.</li>
+          <li>Open <strong class="text-white font-semibold">Make a tape</strong>, paste the link and give the tape a name.</li>
+          <li>Pick one of 5 covers, 10 shell colours and 24 backgrounds, or let Surprise Me choose.</li>
+          <li>Press <strong class="text-white font-semibold">Share</strong> and send the link. Whoever opens it gets the same tape, ready to play.</li>
+        </ol>
+
+        <h2 class="mt-12 text-white text-lg font-bold">Questions</h2>
+        <h3 class="mt-5 text-white font-semibold">Is it free?</h3>
+        <p class="mt-1">Yes. There is nothing to sign up for and nothing to install.</p>
+        <h3 class="mt-5 text-white font-semibold">Where is my tape saved?</h3>
+        <p class="mt-1">In its link. The label, the design and the playlist are all part of the address, so nothing is stored on our side. The tape plays for as long as the playlist exists on YouTube.</p>
+        <h3 class="mt-5 text-white font-semibold">Which playlists work?</h3>
+        <p class="mt-1">Any public or unlisted YouTube playlist, including ones from YouTube Music. Make a private playlist unlisted before you share the tape, or it won't play for anyone else.</p>
+        <h3 class="mt-5 text-white font-semibold">Can I change a tape after sharing it?</h3>
+        <p class="mt-1">The link you sent stays as it was. Change the design or the label and share again to send the new version. Songs you add to the playlist on YouTube show up on every tape made from it.</p>
+      </div>
+    </article>
+
+    <footer class="bg-black border-t border-white/10 py-4 text-center text-xs text-white/50">
+      Rock or Pop is a project by
+      <a href="https://fieldbw.com" class="underline hover:text-white/80" target="_blank" rel="noopener noreferrer">Field Bureau + Werkstatt</a>
+    </footer>
+
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html> 

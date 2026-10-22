@@ -23,6 +23,9 @@ const loadInitialSettings = (): TapeSettings => {
 
 function App() {
   const [initialSettings] = useState(loadInitialSettings);
+  // A visit to a bare page (the homepage, a tape page) keeps the page's own
+  // title and description for search; a shared tape link gets the tape's
+  const [openedFromLink] = useState(() => window.location.search !== '');
   const searchParams = new URLSearchParams(window.location.search);
   const isPreviewMode = searchParams.get('preview') === 'true';
 
@@ -304,12 +307,14 @@ function App() {
 
   return (
     <div className={`app background-${currentBackground}`}>
-      <MetaTags
-        title={currentLabel}
-        description={`Listen to ${currentLabel} - a custom mixtape created on rockorpop.com.${currentVideoTitle ? ` Now playing: ${currentVideoTitle}` : ''}`}
-        imageUrl={`${window.location.origin}/og-image/${currentCover}-${currentBodyColor}-${currentBackground}.png`}
-        currentVideoTitle={currentVideoTitle}
-      />
+      {openedFromLink && (
+        <MetaTags
+          title={currentLabel}
+          description={`Listen to ${currentLabel} - a custom mixtape created on rockorpop.com.${currentVideoTitle ? ` Now playing: ${currentVideoTitle}` : ''}`}
+          imageUrl={`${window.location.origin}/og-image/${currentCover}-${currentBodyColor}-${currentBackground}.png`}
+          currentVideoTitle={currentVideoTitle}
+        />
+      )}
 
       <nav className="fixed top-0 left-0 right-0 h-14 md:h-16 flex items-center justify-between px-3 md:px-4 z-[2000]">
         <div className="flex items-center gap-2 md:gap-3">
@@ -333,7 +338,7 @@ function App() {
           <button
             ref={configOpenerRef}
             onClick={() => setConfigPanelOpen(!configPanelOpen)}
-            className="inline-flex items-center gap-1.5 md:gap-2 px-3 md:px-4 py-1.5 md:py-2 rounded-lg text-[13px] md:text-sm font-bold text-[#1a1a1a] bg-[#FFD700]/90 hover:bg-[#FFD700] backdrop-blur-md shadow-lg hover:shadow-xl transition-all duration-200"
+            className="inline-flex items-center whitespace-nowrap gap-1.5 md:gap-2 px-3 md:px-4 py-1.5 md:py-2 rounded-lg text-[13px] md:text-sm font-bold text-[#1a1a1a] bg-[#FFD700]/90 hover:bg-[#FFD700] backdrop-blur-md shadow-lg hover:shadow-xl transition-all duration-200"
           >
             <svg width="14" height="14" className="md:w-4 md:h-4 text-[#FF4081]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
@@ -443,18 +448,6 @@ function App() {
             </div>
           )}
 
-          {/* Studio credit */}
-          <div className="w-full bg-black/60 py-3 text-center text-xs text-white/50">
-            Rock or Pop is a project by{' '}
-            <a
-              href="https://fieldbw.com"
-              className="underline hover:text-white/80"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Field Bureau + Werkstatt
-            </a>
-          </div>
         </footer>
       </div>
 
