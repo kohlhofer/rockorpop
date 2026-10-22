@@ -5,7 +5,9 @@ import react from '@vitejs/plugin-react'
 export default defineConfig({
   plugins: [react()],
   server: {
-    port: 3000
+    port: 3000,
+    // Reach the dev server from other devices over Tailscale
+    allowedHosts: ['.ts.net']
   },
   css: {
     postcss: './postcss.config.cjs'
