@@ -49,10 +49,6 @@ This project is proprietary software. It is NOT open source. No part of this sof
 
 Copyright © 2025 Alex. All rights reserved.
 
-## 🌐 Live Demo
-
-Visit [rockorpop.com](https://rockorpop.com) to try it out! 
-
 ## 🔄 Recent Updates
 
 - **Enhanced Social Sharing**: Added rich social media previews with Open Graph meta tags
