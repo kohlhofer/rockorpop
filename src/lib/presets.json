@@ -1,0 +1,80 @@
+[
+  {
+    "slug": "campfire-classics",
+    "label": "Campfire Classics",
+    "section": "Curated Collections",
+    "url": "?shell=10&bg=6&label=Campfire%20Classics&playlist=RDCLAK5uy_liwwwIG8z4P25AWeLZ2Nvydx1GwbvndEI",
+    "blurb": "YouTube Music's Campfire Classics on a cream tape over wood grain: songs for a night outside, from Creedence Clearwater Revival and Bob Marley to Pink Floyd and Bill Withers."
+  },
+  {
+    "slug": "back-to-school",
+    "label": "Back to School",
+    "section": "Curated Collections",
+    "url": "?cover=2&bg=9&label=Back%20to%20School&playlist=RDCLAK5uy_leoTLrB1K_2VcTWqds82dBcjBSjrRfJxw",
+    "blurb": "YouTube Music's Back to School Pop on notebook paper: upbeat, family-friendly songs from Harry Styles, Glass Animals, Ed Sheeran and Charlie Puth."
+  },
+  {
+    "slug": "boards-of-canada",
+    "label": "BOC",
+    "title": "Boards of Canada",
+    "section": "Curated Collections",
+    "url": "?cover=4&bg=13&label=BOC&playlist=PL221B13914A7EF3A2",
+    "blurb": "A long Boards of Canada video playlist on a blue tape: Dayvan Cowboy, Seven Forty Seven, Everything You Do Is a Balloon, Reach for the Dead and a lot more."
+  },
+  {
+    "slug": "80s-german-synth",
+    "label": "80s German Synth",
+    "section": "Curated Collections",
+    "url": "?cover=2&shell=9&bg=8&label=80s%20German%20Synth&playlist=PL9NOKG-8bUwqcG2Dd8GUKzwSG3di9mQ1m",
+    "blurb": "Six tracks of synth and cold wave on a pink tape over a neon grid, from Kraftwerk's Morgenspaziergang to De Ambassade, Inhalt and She Past Away."
+  },
+  {
+    "slug": "80s-all-the-way",
+    "label": "80s All The Way",
+    "section": "Curated Collections",
+    "url": "?cover=3&shell=9&bg=18&label=80s%20all%20the%20way&playlist=RDCLAK5uy_nKfNEHo6Yu1lao4pamzirHgatT0liBhzY",
+    "blurb": "YouTube Music's Feelin' Good in the '80s on a pink tape: a-ha, Bon Jovi, Tears for Fears, Cyndi Lauper and Lionel Richie."
+  },
+  {
+    "slug": "an-afternoons-electronica",
+    "label": "An Afternoon's Electronica",
+    "section": "Curated Collections",
+    "url": "?cover=5&shell=7&bg=3&label=An%20Afternoon%27s%20Electronica&playlist=PLLXJQ4obAI9pgYJsE3TCInAqkMQKvCcMi&video=4yxQzAUMdfQ",
+    "blurb": "Ten short electronic tracks on a red tape, most of them made on Teenage Engineering's OP-Z and OP-XY. It starts on \"Op-XY track in the box\"."
+  },
+  {
+    "slug": "somewhere-in-northern-italy-1983",
+    "label": "Somewhere in Northern Italy 1983",
+    "section": "Curated Collections",
+    "url": "?cover=2&shell=2&bg=11&label=somewhere%20in%20northern%20italy%201983&playlist=RDRnXbsGo8eiY&video=RnXbsGo8eiY",
+    "blurb": "A YouTube mix on an orange tape that starts from solitudesounds' classical playlist somewhere in northern italy 1983 and keeps going from there."
+  },
+  {
+    "slug": "pop-hotlist",
+    "label": "Pop Hotlist",
+    "section": "Hotlists",
+    "url": "?cover=1&shell=6&bg=15&label=Pop%20Hotlist&playlist=PLYVjGTi85afqmbnA6nJxq03CZbeyYDhBd",
+    "blurb": "A pop hotlist on a yellow tape over graph paper, updated through the year, with Billie Eilish, Sabrina Carpenter, Lady Gaga, Bruno Mars and Benson Boone."
+  },
+  {
+    "slug": "hip-hop-hotlist",
+    "label": "Hip-Hop Hotlist",
+    "section": "Hotlists",
+    "url": "?cover=3&shell=3&bg=12&label=Hip-Hop%20Hotlist&playlist=PLAKS_37ubZXB1LHq2Jm_612ysFjxYN9rA",
+    "blurb": "Hip-hop from around 2020 on a dark grey tape: Travis Scott, Future with Drake, Mac Miller, DaBaby and Lil Nas X."
+  },
+  {
+    "slug": "country-hotlist",
+    "label": "Country Hotlist",
+    "section": "Hotlists",
+    "url": "?cover=2&shell=10&bg=6&label=Country%20Hotlist&playlist=RDCLAK5uy_lJ8xZWiZj2GCw7MArjakb6b0zfvqwldps",
+    "blurb": "YouTube Music's Country Hotlist on a cream tape over wood grain, the biggest country songs of the moment from Morgan Wallen, Shaboozey, Ella Langley and Luke Combs."
+  },
+  {
+    "slug": "latin-hotlist",
+    "label": "Latin Hotlist",
+    "section": "Hotlists",
+    "url": "?cover=5&shell=2&bg=17&label=Latin%20Hotlist&playlist=PLAwhEEKBIS-43clk16b_nU0JMNn2_VMIO",
+    "blurb": "Top Spanish-language songs on an orange tape, updated through the year, with Karol G, Bad Bunny, Manuel Turizo and Beéle."
+  }
+]

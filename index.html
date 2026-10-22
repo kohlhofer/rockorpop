@@ -3,11 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- Static defaults for crawlers and for the landing view. When a tape is
-         loaded, MetaTags.tsx overrides title/description/og/canonical through
-         react-helmet-async — Helmet replaces duplicates, so these are a baseline
-         rather than a conflict. Crawlers that don't execute JS see only these,
-         which is the reason they belong here and not in the app. -->
+    <!-- Everything a crawler or link preview reads is in this HTML; nothing
+         here is rewritten by the app. Tape pages get their own copy of this
+         head from scripts/build-tape-pages.mjs. -->
     <title>Rock or Pop, the cassette mixtape maker for YouTube playlists</title>
     <meta name="description" content="Turn any YouTube playlist into a virtual cassette tape you can customise and share. Five cover designs, ten shell colours, 24 backgrounds, and a link that plays. Free, no account." />
     <link rel="canonical" href="https://rockorpop.com/" />
@@ -62,7 +60,9 @@
     <div id="root"></div>
 
     <!-- Plain HTML on purpose: crawlers that don't run JavaScript read this,
-         and it sits below the player for people who scroll. -->
+         and it sits below the player for people who scroll. Tape pages swap
+         everything between the page markers (scripts/build-tape-pages.mjs). -->
+    <!-- page -->
     <article class="bg-black text-white/80 px-4 pt-16 pb-12">
       <div class="max-w-xl mx-auto text-[15px] leading-relaxed">
         <h1 class="text-white text-3xl font-bold leading-tight">Make a mixtape from a YouTube playlist</h1>
@@ -76,6 +76,10 @@
           <li>Press <strong class="text-white font-semibold">Share</strong> and send the link. Whoever opens it gets the same tape, ready to play.</li>
         </ol>
 
+        <h2 class="mt-12 text-white text-lg font-bold">Tapes to Start With</h2>
+        <p class="mt-3">Each one plays as it is, or opens in Make a tape for you to change and send on.</p>
+        <!-- tapes -->
+
         <h2 class="mt-12 text-white text-lg font-bold">Questions</h2>
         <h3 class="mt-5 text-white font-semibold">Is it free?</h3>
         <p class="mt-1">Yes. There is nothing to sign up for and nothing to install.</p>
@@ -87,6 +91,7 @@
         <p class="mt-1">The link you sent stays as it was. Change the design or the label and share again to send the new version. Songs you add to the playlist on YouTube show up on every tape made from it.</p>
       </div>
     </article>
+    <!-- /page -->
 
     <footer class="bg-black border-t border-white/10 py-4 text-center text-xs text-white/50">
       Rock or Pop is a project by

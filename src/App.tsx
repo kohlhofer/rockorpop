@@ -1,10 +1,9 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import Cassette from './components/Cassette';
 import TapeDropdown from './components/TapeDropdown';
-import MetaTags from './components/MetaTags';
 import { BACKGROUND_NAMES, BODY_COLORS, TOTAL_BACKGROUNDS, TOTAL_BODY_COLORS, TOTAL_COVERS, randomLabel, randomOption } from './lib/tape';
 import { TapeSettings, extractYouTubeIds, parseTapeParams, reconstructYouTubeUrl, serializeTapeParams } from './lib/tapeUrl';
-import { tapePresets } from './lib/presets';
+import { tapePagePath, tapePresets } from './lib/presets';
 
 // YT.PlayerState values from the IFrame API
 const YT_ENDED = 0;
@@ -14,17 +13,27 @@ const YT_BUFFERING = 3;
 
 const presetPlaylistIds = tapePresets.map(p => parseTapeParams(p.url).playlistId);
 
-// Settings for the first render: the URL when it has any, otherwise a random preset
+// Each preset in the form serializeTapeParams writes, to recognise one in the app state
+const presetQueries = tapePresets.map(p => {
+  const parsed = parseTapeParams(p.url);
+  return serializeTapeParams({ ...parsed, label: parsed.label ?? '' });
+});
+
+// Settings for the first render: the URL's query when it has one, then the
+// tape whose page this is (/tapes/<slug>/), otherwise a random preset
 const loadInitialSettings = (): TapeSettings => {
-  const search = window.location.search || tapePresets[Math.floor(Math.random() * tapePresets.length)].url;
+  const pagePreset = tapePresets.find(p => tapePagePath(p) === window.location.pathname);
+  const search = window.location.search
+    || pagePreset?.url
+    || tapePresets[Math.floor(Math.random() * tapePresets.length)].url;
   const parsed = parseTapeParams(search);
   return { ...parsed, label: parsed.label ?? randomLabel() };
 };
 
 function App() {
   const [initialSettings] = useState(loadInitialSettings);
-  // A visit to a bare page (the homepage, a tape page) keeps the page's own
-  // title and description for search; a shared tape link gets the tape's
+  // A visit to a bare page (the homepage, a tape page) keeps the title its
+  // HTML was served with; a shared tape link names the tape in the tab
   const [openedFromLink] = useState(() => window.location.search !== '');
   const searchParams = new URLSearchParams(window.location.search);
   const isPreviewMode = searchParams.get('preview') === 'true';
@@ -76,7 +85,10 @@ function App() {
       playlistId,
       videoId,
     });
-    window.history.replaceState(null, '', window.location.pathname + (query ? '?' + query : ''));
+    // A preset as it was designed lives at its own page, which has its own
+    // share preview; anything else is the homepage plus the tape's query
+    const preset = tapePresets[presetQueries.indexOf(query)];
+    window.history.replaceState(null, '', preset ? tapePagePath(preset) : '/' + (query ? '?' + query : ''));
   }, [currentCover, currentBodyColor, currentBackground, currentLabel, playlistId, videoId]);
 
   // Load YouTube IFrame API
@@ -296,25 +308,20 @@ function App() {
     }
   };
 
+  // Each preset has its own page, with its own words below the player
   const handlePresetSelect = (selectedUrl: string) => {
-    const preset = parseTapeParams(selectedUrl);
-    setCurrentCover(preset.cover);
-    setCurrentBodyColor(preset.bodyColor);
-    setCurrentBackground(preset.background);
-    setCurrentLabel(preset.label ?? currentLabel);
-    setPlaylistUrl(reconstructYouTubeUrl(preset.playlistId, preset.videoId));
+    const preset = tapePresets.find(p => p.url === selectedUrl);
+    if (preset) window.location.assign(tapePagePath(preset));
   };
+
+  useEffect(() => {
+    if (!openedFromLink) return;
+    const trackInfo = currentVideoTitle ? ` - ${currentVideoTitle}` : '';
+    document.title = `${currentLabel}${trackInfo} | rockorpop.com`;
+  }, [openedFromLink, currentLabel, currentVideoTitle]);
 
   return (
     <div className={`app background-${currentBackground}`}>
-      {openedFromLink && (
-        <MetaTags
-          title={currentLabel}
-          description={`Listen to ${currentLabel} - a custom mixtape created on rockorpop.com.${currentVideoTitle ? ` Now playing: ${currentVideoTitle}` : ''}`}
-          imageUrl={`${window.location.origin}/og-image/${currentCover}-${currentBodyColor}-${currentBackground}.png`}
-          currentVideoTitle={currentVideoTitle}
-        />
-      )}
 
       <nav className="fixed top-0 left-0 right-0 h-14 md:h-16 flex items-center justify-between px-3 md:px-4 z-[2000]">
         <div className="flex items-center gap-2 md:gap-3">

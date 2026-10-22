@@ -6,12 +6,13 @@
   "description": "A beautiful web app for creating and sharing virtual mixtapes with a retro cassette interface",
   "scripts": {
     "dev": "vite",
-    "build": "tsc && vite build",
+    "build": "tsc && vite build && node scripts/build-tape-pages.mjs",
     "preview": "vite preview",
     "lint": "tsc --noEmit",
     "start": "vite preview",
     "generate-og": "ts-node --esm scripts/generate-og-images.ts",
-    "test": "vitest run"
+    "test": "vitest run",
+    "generate-tape-og": "node scripts/generate-tape-og.mjs"
   },
   "keywords": [
     "music",
@@ -36,8 +37,7 @@
   "license": "UNLICENSED",
   "dependencies": {
     "react": "^18.2.0",
-    "react-dom": "^18.2.0",
-    "react-helmet-async": "^2.0.5"
+    "react-dom": "^18.2.0"
   },
   "devDependencies": {
     "@types/node": "^24.0.3",
