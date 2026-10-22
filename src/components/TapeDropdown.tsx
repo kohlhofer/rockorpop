@@ -3,6 +3,7 @@ import React, { useState, useRef, useEffect } from 'react';
 interface Option {
   label: string;
   value: string;
+  section: string;
 }
 
 interface TapeDropdownProps {
@@ -18,32 +19,16 @@ const TapeDropdown: React.FC<TapeDropdownProps> = ({ options, value, onSelect, l
   const dropdownRef = useRef<HTMLDivElement>(null);
   const selected = options.find(o => o.value === value);
 
-  // Split options into sections based on comments in the array
-  const getSections = () => {
-    const sections: { header: string; options: Option[] }[] = [];
-    let currentSection: { header: string; options: Option[] } = {
-      header: 'Curated Collections',
-      options: []
-    };
-
-    options.forEach((option, index) => {
-      if (index < 7) { // First 7 items are Curated Collections
-        currentSection.options.push(option);
-      } else { // Rest are 2025 Hotlists
-        if (currentSection.header !== '2025 Hotlists') {
-          sections.push(currentSection);
-          currentSection = {
-            header: '2025 Hotlists',
-            options: [option]
-          };
-        } else {
-          currentSection.options.push(option);
-        }
-      }
-    });
-    sections.push(currentSection);
-    return sections;
-  };
+  // Group options by section, keeping the order they first appear in
+  const sections = options.reduce<{ header: string; options: Option[] }[]>((acc, option) => {
+    const section = acc.find(s => s.header === option.section);
+    if (section) {
+      section.options.push(option);
+    } else {
+      acc.push({ header: option.section, options: [option] });
+    }
+    return acc;
+  }, []);
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -53,8 +38,16 @@ const TapeDropdown: React.FC<TapeDropdownProps> = ({ options, value, onSelect, l
       }
     };
 
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setOpen(false);
+    };
+
     document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
   }, []);
 
   return (
@@ -79,7 +72,7 @@ const TapeDropdown: React.FC<TapeDropdownProps> = ({ options, value, onSelect, l
           role="listbox"
         >
           <div className="py-1">
-            {getSections().map((section, sectionIndex) => (
+            {sections.map((section, sectionIndex) => (
               <div key={section.header}>
                 <div className="px-3 md:px-4 py-1.5 md:py-2 text-[11px] md:text-xs font-bold text-white/80 uppercase tracking-wider">
                   {section.header}
@@ -99,7 +92,7 @@ const TapeDropdown: React.FC<TapeDropdownProps> = ({ options, value, onSelect, l
                     {option.label}
                   </button>
                 ))}
-                {sectionIndex < getSections().length - 1 && (
+                {sectionIndex < sections.length - 1 && (
                   <div className="my-1 border-t border-white/10" />
                 )}
               </div>

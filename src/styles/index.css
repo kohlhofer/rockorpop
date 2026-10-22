@@ -3,5 +3,3 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Import custom styles */
-@import './App.scss';

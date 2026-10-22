@@ -6,13 +6,9 @@ import tape3 from '../assets/tapes/3.svg';
 import tape4 from '../assets/tapes/4.svg';
 import tape5 from '../assets/tapes/5.svg';
 import '../styles/cassette.scss';
+import { BODY_COLORS, BodyColor, TOTAL_BODY_COLORS, TOTAL_COVERS, randomOption } from '../lib/tape';
 
 type PlayState = 'STOP' | 'FW' | 'BW' | 'FFW' | 'FBW';
-
-interface BodyColor {
-  body: string;
-  outline: string;
-}
 
 interface CassetteProps {
   label?: string;
@@ -32,20 +28,6 @@ const tapeCovers: Record<number, string> = {
   3: tape3,
   4: tape4,
   5: tape5
-};
-
-// Define available body color combinations
-const bodyColors: Record<number, BodyColor> = {
-  1: { body: '#0E9DCC', outline: '#0080AA' }, // Blue
-  2: { body: '#FF6C24', outline: '#DF4900' }, // Orange
-  3: { body: '#686868', outline: '#4B4B4B' }, // Dark Grey
-  4: { body: '#A7A7A7', outline: '#838383' }, // Light Grey
-  5: { body: '#4CAF50', outline: '#388E3C' }, // Grass Green
-  6: { body: '#FFD54F', outline: '#FFB300' }, // Cheerful Yellow
-  7: { body: '#F44336', outline: '#D32F2F' }, // Red
-  8: { body: '#7B1FA2', outline: '#4A148C' }, // Purple
-  9: { body: '#F48FB1', outline: '#F06292' }, // Pink
-  10: { body: '#F5F0E8', outline: '#D0C5B8' }, // Cream
 };
 
 // Default labels to choose from when none is provided
@@ -74,36 +56,10 @@ class Cassette extends Component<CassetteProps, CassetteState> {
     };
     
     // Generate random defaults that will be consistent for this instance
-    this.randomCover = Math.floor(Math.random() * 5) + 1; // 1-5
-    this.randomBodyColor = Math.floor(Math.random() * 10) + 1; // 1-10
+    this.randomCover = randomOption(TOTAL_COVERS);
+    this.randomBodyColor = randomOption(TOTAL_BODY_COLORS);
     this.randomLabel = defaultLabels[Math.floor(Math.random() * defaultLabels.length)];
   }
-
-  // Load and modify SVG with custom body colors
-  loadAndModifySVG = async (svgPath: string, bodyColor: BodyColor): Promise<string> => {
-    try {
-      const response = await fetch(svgPath);
-      let svgText = await response.text();
-      
-      // Replace the body and outline colors in the SVG
-      // Find and replace the fill colors for elements with id="Body" or similar
-      svgText = svgText.replace(
-        /(<path[^>]*id="Body[^"]*"[^>]*fill=")[^"]*(")/g,
-        `$1${bodyColor.body}$2`
-      );
-      
-      // Find and replace the fill colors for elements with id="Outline" or similar
-      svgText = svgText.replace(
-        /(<path[^>]*id="Outline[^"]*"[^>]*fill=")[^"]*(")/g,
-        `$1${bodyColor.outline}$2`
-      );
-      
-      return svgText;
-    } catch (error) {
-      console.error('Error loading SVG:', error);
-      return '';
-    }
-  };
 
   // Generate dynamic spools based on progress
   generateSpools = (progress: number = 50): string => {
@@ -231,11 +187,11 @@ class Cassette extends Component<CassetteProps, CassetteState> {
       ? rawLabel 
       : this.randomLabel;
     
-    const cover = typeof rawCover === 'number' && rawCover >= 1 && rawCover <= 5 && Number.isInteger(rawCover)
+    const cover = typeof rawCover === 'number' && rawCover >= 1 && rawCover <= TOTAL_COVERS && Number.isInteger(rawCover)
       ? rawCover 
       : this.randomCover;
     
-    const bodyColor = typeof rawBodyColor === 'number' && rawBodyColor >= 1 && rawBodyColor <= 10 && Number.isInteger(rawBodyColor)
+    const bodyColor = typeof rawBodyColor === 'number' && rawBodyColor >= 1 && rawBodyColor <= TOTAL_BODY_COLORS && Number.isInteger(rawBodyColor)
       ? rawBodyColor 
       : this.randomBodyColor;
     
@@ -249,7 +205,7 @@ class Cassette extends Component<CassetteProps, CassetteState> {
       : 25;
     
     const coverImage = tapeCovers[cover];
-    const selectedBodyColor = bodyColors[bodyColor];
+    const selectedBodyColor = BODY_COLORS[bodyColor];
     const playStateClass = `tape-${playState.toLowerCase()}`;
 
     return (
@@ -266,6 +222,22 @@ class Cassette extends Component<CassetteProps, CassetteState> {
     );
   }
 }
+
+// Each cover SVG is fetched once and recoloured from the cached text
+const coverCache = new Map<string, Promise<string>>();
+
+const fetchCover = (url: string): Promise<string> => {
+  let pending = coverCache.get(url);
+  if (!pending) {
+    pending = fetch(url).then(response => {
+      if (!response.ok) throw new Error(`Cover ${url} returned ${response.status}`);
+      return response.text();
+    });
+    pending.catch(() => coverCache.delete(url));
+    coverCache.set(url, pending);
+  }
+  return pending;
+};
 
 // Component to handle SVG modification and rendering
 interface CoverWithBodyColorProps {
@@ -297,22 +269,25 @@ class CoverWithBodyColor extends Component<CoverWithBodyColorProps, CoverWithBod
   }
 
   loadModifiedSVG = async () => {
+    const { coverImage, bodyColor } = this.props;
     try {
-      const response = await fetch(this.props.coverImage);
-      let svgText = await response.text();
-      
+      let svgText = await fetchCover(coverImage);
+
       // Replace the body and outline colors in the SVG
       svgText = svgText.replace(
         /(<path[^>]*id="Body[^"]*"[^>]*fill=")[^"]*(")/g,
-        `$1${this.props.bodyColor.body}$2`
+        `$1${bodyColor.body}$2`
       );
-      
+
       svgText = svgText.replace(
         /(<path[^>]*id="Outline[^"]*"[^>]*fill=")[^"]*(")/g,
-        `$1${this.props.bodyColor.outline}$2`
+        `$1${bodyColor.outline}$2`
       );
-      
-      this.setState({ modifiedSVG: svgText });
+
+      // A newer cover or colour may have been picked while this one loaded
+      if (coverImage === this.props.coverImage && bodyColor === this.props.bodyColor) {
+        this.setState({ modifiedSVG: svgText });
+      }
     } catch (error) {
       console.error('Error loading SVG:', error);
     }

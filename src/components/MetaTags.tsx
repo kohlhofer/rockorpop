@@ -14,7 +14,7 @@ const MetaTags: FC<MetaTagsProps> = ({ title, description, imageUrl, currentVide
     : `${title} | rockorpop.com`;
 
   const absoluteImageUrl = imageUrl.startsWith('http') ? imageUrl : `https://rockorpop.com${imageUrl}`;
-  const currentUrl = typeof window !== 'undefined' ? window.location.href : 'https://rockorpop.com';
+  const currentUrl = typeof window !== 'undefined' ? window.location.href : 'https://rockorpop.com/';
 
   return (
     <Helmet>
@@ -44,7 +44,8 @@ const MetaTags: FC<MetaTagsProps> = ({ title, description, imageUrl, currentVide
 
       {/* Additional tags */}
       <meta property="og:image:alt" content={`Cassette tape for playlist: ${title}`} />
-      <link rel="canonical" href={currentUrl} />
+      {/* Tape URLs are user-made variations of the one page; point them all at it */}
+      <link rel="canonical" href="https://rockorpop.com/" />
       <meta name="theme-color" content="#000000" />
     </Helmet>
   );
